@@ -5,7 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>موازنة الأسطول</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js" onerror="document.write('<script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js&quot;><\/script>')"></script>
+<script>
+/* ===== تنسيق كل ملفات Excel المُصدَّرة كجدول: رأس بنفسجي + حدود + توسيط + عرض أعمدة + فلتر + اتجاه من اليمين ===== */
+(function(){if(typeof XLSX==='undefined'||!XLSX.writeFile||!XLSX.utils||!XLSX.utils.decode_range||XLSX.__tbl)return;XLSX.__tbl=1;
+ var ow=XLSX.writeFile,BC={rgb:'C6C6C6'},B={top:{style:'thin',color:BC},bottom:{style:'thin',color:BC},left:{style:'thin',color:BC},right:{style:'thin',color:BC}},
+  HDR={fill:{patternType:'solid',fgColor:{rgb:'673AB7'}},font:{name:'Arial',sz:11,bold:true,color:{rgb:'FFFFFF'}},alignment:{horizontal:'center',vertical:'center',wrapText:true,readingOrder:2},border:B},
+  BODY={font:{name:'Arial',sz:11},alignment:{horizontal:'center',vertical:'center',readingOrder:2},border:B},
+  TOT={font:{name:'Arial',sz:11,bold:true},fill:{patternType:'solid',fgColor:{rgb:'EDE7F6'}},alignment:{horizontal:'center',vertical:'center',readingOrder:2},border:B};
+ function len(c){if(c.v===undefined||c.v===null)return 0;if(c.w)return String(c.w).length;if(c.v instanceof Date)return 10;if(typeof c.v==='number')return Math.abs(c.v)>=1000?String(Math.round(c.v)).length+(String(c.v).indexOf('.')>=0?3:1):String(c.v).length;return String(c.v).length}
+ function styleSheet(ws){if(!ws||!ws['!ref'])return;var R=XLSX.utils.decode_range(ws['!ref']),w=[],r,c;
+  for(r=R.s.r;r<=R.e.r;r++){var first=ws[XLSX.utils.encode_cell({r:r,c:R.s.c})],tot=r>R.s.r&&first&&typeof first.v==='string'&&/^الإجمالي/.test(first.v);
+   for(c=R.s.c;c<=R.e.c;c++){var a=XLSX.utils.encode_cell({r:r,c:c}),cell=ws[a];if(!cell)cell=ws[a]={t:'s',v:''};cell.s=r===R.s.r?HDR:tot?TOT:BODY;var L=len(cell)*(/[\u0600-\u06FF]/.test(String(cell.v))?1.15:1)+(r===R.s.r?4:3);w[c]=Math.max(w[c]||10,Math.min(60,L))}}
+  ws['!cols']=w.map(function(x){return{wch:Math.ceil(x)}});ws['!rows']=[{hpt:26}];if(R.e.r>R.s.r)ws['!autofilter']={ref:ws['!ref']}}
+ XLSX.styleWorkbook=function(wb){if(!wb||!wb.Sheets)return wb;(wb.SheetNames||[]).forEach(function(n){styleSheet(wb.Sheets[n])});wb.Workbook=wb.Workbook||{};wb.Workbook.Views=[{RTL:true}];return wb};
+ XLSX.writeFile=function(wb,name,opts){try{XLSX.styleWorkbook(wb)}catch(e){}return ow.call(XLSX,wb,name,opts)}})();
+</script>
 <style>
 :root{--bg:#eef1f5;--cd:#fff;--tx:#17202e;--mu:#5b6678;--pr:#1f3a5f;--ac:#f26a1b;--bd:#d6dce6;--soft:#e4ebf5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111821;--cd:#1a2432;--tx:#e8edf5;--mu:#9aa6b8;--pr:#7fb0ee;--bd:#2b394d;--soft:#223249}}
